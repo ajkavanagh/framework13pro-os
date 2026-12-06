@@ -18,10 +18,11 @@ modules:
 
   - type: dnf
     repos:
+      files:
+        - https://github.com/terrapkg/subatomic-repos/raw/main/terra.repo
       copr:
         - atim/starship
         - alebastr/river # Companion WMs for non-monolithic RiverWM
-        - scottames/ghostty
     install:
       packages:
         # Compositors & Window Managers
@@ -48,6 +49,9 @@ modules:
         - mangohud
         - gamemode
         - steam-devices
+
+        # Extras from terra.repo
+        - rio
 
     remove:
       packages:
