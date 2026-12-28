@@ -50,6 +50,9 @@ modules:
         # Extras that I want in the image at the start
         - syncthing
 
+        # Devel libs (be sparse here!) that are needed for Homebrew and Mise
+        - readline-devel
+
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
