@@ -47,12 +47,20 @@ modules:
         - gamemode
         - steam-devices
 
+        # Extras that I want in the image at the start
+        - syncthing
+
     remove:
       packages:
         # example: removing firefox (in favor of the flatpak)
         # "firefox" is the main package, "firefox-langpacks" is a dependency
         - firefox
         - firefox-langpacks # also remove firefox dependency (not required for all packages, this is a special case)
+
+  - type: systemd
+    user:
+      enabled:
+        - syncthing.service
 
   - type: default-flatpaks
     configurations:
