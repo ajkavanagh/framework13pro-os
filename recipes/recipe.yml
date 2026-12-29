@@ -70,7 +70,11 @@ modules:
         - syncthing.service
     system:
       disabled:
+        - iwd.service
+      masked:
         - wpa_supplicant.service
+
+  - type: initramfs
 
   - type: default-flatpaks
     configurations:
