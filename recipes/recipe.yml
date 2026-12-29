@@ -23,6 +23,10 @@ modules:
         - alebastr/river # Companion WMs for non-monolithic RiverWM
     install:
       packages:
+        # Core changes
+        - iwd
+        - NetworkManager-tui
+
         # Compositors & Window Managers
         - niri # Scrollable-tiling Wayland compositor
         - xwayland-satellite # Rootless XWayland for Steam & games
@@ -64,6 +68,9 @@ modules:
     user:
       enabled:
         - syncthing.service
+    system:
+      disabled:
+        - wpa_supplicant.service
 
   - type: default-flatpaks
     configurations:
