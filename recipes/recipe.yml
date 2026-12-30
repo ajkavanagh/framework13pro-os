@@ -24,7 +24,6 @@ modules:
     install:
       packages:
         # Core changes
-        - iwd
         - NetworkManager-tui
 
         # Compositors & Window Managers
@@ -68,11 +67,6 @@ modules:
     user:
       enabled:
         - syncthing.service
-    system:
-      disabled:
-        - iwd.service
-      masked:
-        - wpa_supplicant.service
 
   - type: initramfs
 
