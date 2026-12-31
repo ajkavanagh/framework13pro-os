@@ -6,29 +6,25 @@ After setup, it is recommended you update this README to describe your custom im
 
 ## Installation
 
-> [!WARNING]  
-> [This is an experimental feature](https://www.fedoraproject.org/wiki/Changes/OstreeNativeContainerStable), try at your own discretion.
+On an existing bootc-managed system, [verify the image](#verification) before
+switching to it:
 
-To rebase an existing atomic Fedora installation to the latest build:
+```bash
+sudo bootc switch ghcr.io/ajkavanagh/fw13pro-os-slim:latest
+sudo systemctl reboot
+```
 
-- First rebase to the unsigned image, to get the proper signing keys and policies installed:
-  ```
-  rpm-ostree rebase ostree-unverified-registry:ghcr.io/blue-build/template:latest
-  ```
-- Reboot to complete the rebase:
-  ```
-  systemctl reboot
-  ```
-- Then rebase to the signed image, like so:
-  ```
-  rpm-ostree rebase ostree-image-signed:docker://ghcr.io/blue-build/template:latest
-  ```
-- Reboot again to complete the installation
-  ```
-  systemctl reboot
-  ```
+After rebooting, run `bootc status` and confirm that the booted image is
+`ghcr.io/ajkavanagh/fw13pro-os-slim:latest`.
 
-The `latest` tag will automatically point to the latest build. That build will still always use the Fedora version specified in `recipe.yml`, so you won't get accidentally updated to the next major version.
+## Updates
+
+To download and stage an update manually, run `sudo bootc upgrade`. Reboot to
+boot into the staged update.
+
+The `latest` tag tracks the latest published build. The
+[build recipe](recipes/recipe.yml) uses `ghcr.io/ublue-os/silverblue-main:latest`
+as its base, so a new build can move to a newer Fedora major release.
 
 ## ISO
 
@@ -36,8 +32,15 @@ If build on Fedora Atomic, you can generate an offline ISO with the instructions
 
 ## Verification
 
-These images are signed with [Sigstore](https://www.sigstore.dev/)'s [cosign](https://github.com/sigstore/cosign). You can verify the signature by downloading the `cosign.pub` file from this repo and running the following command:
+These images are signed with [Sigstore's Cosign](https://github.com/sigstore/cosign).
+From the directory containing this repository's [public key](./cosign.pub), run:
 
 ```bash
-cosign verify --key cosign.pub ghcr.io/blue-build/template
+cosign verify --key cosign.pub ghcr.io/ajkavanagh/fw13pro-os-slim:latest
 ```
+
+This verifies the image currently published at `:latest`. To require signature
+verification on future pulls, the host must have a container signature policy
+that trusts this image's signing key. With that policy in place, use
+[`bootc switch --enforce-container-sigpolicy`](https://bootc-dev.github.io/bootc/man/bootc-switch.8.html)
+with the same image reference.
